@@ -5,424 +5,592 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <title>SolarusPro - Expert Solar Contract Review</title>
+    <title>SolarusPro - Solar Contract Review & Solutions</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        body { font-family: 'Inter', sans-serif; }
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Manrope', sans-serif; }
         
-        .glass-panel {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        
-        .step-transition {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        :root {
+            --color-dark: #0d1404;
+            --color-primary: #2dc66d;
+            --color-secondary: #75b31e;
         }
 
-        /* Hide scrollbar for form steps container */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
+        .bg-brand-dark { background-color: var(--color-dark); }
+        .text-brand-primary { color: var(--color-primary); }
+        .bg-brand-primary { background-color: var(--color-primary); }
+        .border-brand-primary { border-color: var(--color-primary); }
+        
+        .glass-panel {
+            background: rgba(13, 20, 4, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(45, 198, 109, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
         }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            border-color: var(--color-primary);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .hero-pattern {
+            background-color: var(--color-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(45, 198, 109, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(117, 179, 30, 0.15) 0px, transparent 50%);
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: var(--color-primary);
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-amber-500/30">
+<body class="bg-[#0d1404] text-slate-100 min-h-screen flex flex-col selection:bg-[#2dc66d]/30">
 
     <!-- Navbar -->
-    <nav class="w-full glass-panel sticky top-0 z-50 border-b border-white/5">
+    <nav class="w-full glass-panel sticky top-0 z-50 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <div class="flex-shrink-0 flex items-center gap-2">
-                    <!-- Logo Icon -->
-                    <div class="w-8 h-8 rounded bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-900 shadow-lg shadow-amber-500/20">
-                        <i data-lucide="sun" class="w-5 h-5"></i>
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2dc66d] to-[#75b31e] flex items-center justify-center text-[#0d1404] shadow-lg shadow-[#2dc66d]/20">
+                        <i data-lucide="zap" class="w-6 h-6 stroke-[3]"></i>
                     </div>
-                    <span class="text-2xl font-bold text-white tracking-tight">Solarus<span class="text-amber-500">Pro</span></span>
+                    <span class="text-2xl font-bold text-white tracking-tight">Solarus<span class="text-[#2dc66d]">Pro</span></span>
                 </div>
+                
                 <div class="hidden md:flex items-center space-x-8">
-                    <a href="#how-it-works" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">How It Works</a>
-                    <a href="#guarantee" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Guarantee</a>
-                    <a href="#contact" class="px-4 py-2 text-sm font-bold text-slate-900 bg-amber-500 rounded-lg hover:bg-amber-400 transition-colors shadow-lg shadow-amber-500/20">Get Started</a>
+                    <a href="https://solaruspro.com" class="text-sm font-medium text-slate-300 hover:text-[#2dc66d] transition-colors">Home</a>
+                    <a href="#about" class="text-sm font-medium text-slate-300 hover:text-[#2dc66d] transition-colors">About Us</a>
+                    <a href="#services" class="text-sm font-medium text-slate-300 hover:text-[#2dc66d] transition-colors">Services</a>
+                    <a href="#contact" class="px-5 py-2.5 text-sm font-bold text-[#0d1404] bg-[#2dc66d] rounded-full hover:bg-[#75b31e] transition-colors shadow-lg shadow-[#2dc66d]/20">
+                        Get Free Quote
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button class="text-slate-300 hover:text-white">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section with Form -->
-    <main class="relative flex-grow pt-10 pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
-        <!-- Ambient Background -->
-        <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none -z-10">
-            <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[100px]"></div>
-            <div class="absolute top-[20%] right-[-10%] w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px]"></div>
-            <div class="absolute bottom-[-10%] left-[20%] w-[400px] h-[400px] bg-indigo-500/10 rounded-full blur-[100px]"></div>
-        </div>
+    <!-- Main Content -->
+    <main class="relative flex-grow">
+        
+        <!-- Hero Section -->
+        <section class="relative pt-12 pb-20 lg:pt-24 lg:pb-32 overflow-hidden hero-pattern">
+            <!-- Background Image with Overlay -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=3264&auto=format&fit=crop" alt="Solar panels" class="w-full h-full object-cover opacity-10 mix-blend-overlay">
+                <div class="absolute inset-0 bg-gradient-to-b from-[#0d1404] via-[#0d1404]/90 to-[#0d1404]"></div>
+            </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="lg:grid lg:grid-cols-12 lg:gap-16 items-start">
-                
-                <!-- Left Content -->
-                <div class="lg:col-span-6 space-y-8 lg:sticky lg:top-28 pt-4">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500 text-xs font-bold uppercase tracking-wider">
-                        <span class="relative flex h-2 w-2">
-                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                          <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
-                        </span>
-                        Free Consumer Advocacy
-                    </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="lg:grid lg:grid-cols-12 lg:gap-16 items-center">
                     
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
-                        Trapped in a <br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Bad Solar Deal?</span>
-                    </h1>
-                    
-                    <p class="text-lg text-slate-400 leading-relaxed max-w-xl">
-                        Don't let misleading claims and hidden terms drain your wallet. Our experts review your contract to find a path to relief—at no cost to start.
-                    </p>
-
-                    <div class="space-y-4 pt-2">
-                        <div class="flex items-start gap-4">
-                            <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-500">
-                                <i data-lucide="shield-check" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-white">100% Free Analysis</h3>
-                                <p class="text-sm text-slate-400 mt-1">We review your documents upfront to see if you qualify for help.</p>
-                            </div>
+                    <!-- Left Column: Copy -->
+                    <div class="lg:col-span-6 space-y-8 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#2dc66d]/10 border border-[#2dc66d]/30 text-[#2dc66d] text-xs font-bold uppercase tracking-wider">
+                            <span class="relative flex h-2 w-2">
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2dc66d] opacity-75"></span>
+                              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#2dc66d]"></span>
+                            </span>
+                            Contract Review & Relief
                         </div>
-                        <div class="flex items-start gap-4">
-                            <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-500">
-                                <i data-lucide="scale" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-white">Expert Legal Strategy</h3>
-                                <p class="text-sm text-slate-400 mt-1">Backed by consumer-rights professionals and industry insiders.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-500">
-                                <i data-lucide="user-check" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-white">No-Risk Process</h3>
-                                <p class="text-sm text-slate-400 mt-1">Clear transparency. No hidden fees. You stay in control.</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Trust Indicators -->
-                    <div class="pt-8 flex items-center gap-6 text-slate-500 grayscale opacity-60">
-                         <!-- Placeholders for trust logos if needed -->
-                    </div>
-                </div>
-
-                <!-- Right Content: Multi-step Form -->
-                <div class="lg:col-span-6 mt-12 lg:mt-0" id="contact">
-                    <div class="glass-panel rounded-2xl p-1 shadow-2xl relative overflow-hidden group">
-                        <!-- Glow effect -->
-                        <div class="absolute -inset-1 bg-gradient-to-r from-amber-500 to-blue-600 opacity-20 blur-xl group-hover:opacity-30 transition duration-1000"></div>
                         
-                        <div class="bg-slate-900/95 relative rounded-xl p-6 sm:p-8 md:p-10 h-full">
-                            
-                            <!-- Progress Bar -->
-                            <div class="mb-8">
-                                <div class="flex justify-between text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-                                    <span id="step-label-1" class="text-amber-500">1. Your Details</span>
-                                    <span id="step-label-2">2. Contract Info</span>
-                                </div>
-                                <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
-                                    <div id="progress-bar" class="h-full bg-amber-500 rounded-full w-1/2 transition-all duration-500 ease-out"></div>
-                                </div>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
+                            Regretting Your <br>
+                            <span class="text-[#2dc66d] bg-clip-text bg-gradient-to-r from-[#2dc66d] to-[#75b31e]">Solar Contract?</span>
+                        </h1>
+                        
+                        <p class="text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Many homeowners were sold solar under false pretenses. We help you uncover the truth, analyze predatory terms, and find a legal path to exit or relief.
+                            Stop overpaying for a system that doesn't deliver.
+                        </p>
+
+                        <!-- Stats Row -->
+                        <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10">
+                            <div>
+                                <p class="text-2xl font-bold text-white">$2M+</p>
+                                <p class="text-xs text-slate-500 uppercase tracking-wide">Unfair Debt Eliminated</p>
                             </div>
+                            <div>
+                                <p class="text-2xl font-bold text-white">1,500+</p>
+                                <p class="text-xs text-slate-500 uppercase tracking-wide">Contracts Audited</p>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-bold text-white">100%</p>
+                                <p class="text-xs text-slate-500 uppercase tracking-wide">Consumer Focused</p>
+                            </div>
+                        </div>
+                    </div>
 
-                            <form id="wizard-form" class="space-y-6 relative min-h-[400px]" action="https://example.com/submit" method="POST">
-                                
-                                <!-- Step 1: Personal Info -->
-                                <div id="step-1" class="step-content space-y-6 transition-all duration-300">
-                                    <div class="text-center mb-6">
-                                        <h2 class="text-2xl font-bold text-white">Let's get started</h2>
-                                        <p class="text-slate-400 text-sm">Where should we send your free review analysis?</p>
-                                    </div>
-
-                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                        <div class="space-y-1.5">
-                                            <label for="first-name" class="text-xs font-medium text-slate-400 uppercase tracking-wide">First Name</label>
-                                            <input type="text" name="first-name" id="first-name" required 
-                                                class="w-full bg-slate-800/50 border border-slate-700 rounded-lg py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all placeholder:text-slate-600" placeholder="John">
+                    <!-- Right Column: Wizard Form -->
+                    <div class="lg:col-span-6 mt-12 lg:mt-0" id="contact">
+                        <div class="relative group h-full">
+                            <!-- Glow Effect -->
+                            <div class="absolute -inset-1 bg-gradient-to-r from-[#2dc66d] to-[#75b31e] opacity-20 blur-2xl group-hover:opacity-30 transition duration-1000 rounded-2xl"></div>
+                            
+                            <div class="relative h-full bg-[#0d1404]/90 backdrop-blur-xl rounded-2xl p-6 sm:p-8 md:p-10 border border-[#2dc66d]/20 shadow-2xl flex flex-col justify-between">
+                                    
+                                    <!-- Progress Bar -->
+                                    <div class="mb-8 shrink-0">
+                                        <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                                            <span id="step-label-1" class="text-[#2dc66d] transition-colors">1. Your Details</span>
+                                            <span id="step-label-2" class="transition-colors">2. Evaluation</span>
                                         </div>
-                                        <div class="space-y-1.5">
-                                            <label for="last-name" class="text-xs font-medium text-slate-400 uppercase tracking-wide">Last Name</label>
-                                            <input type="text" name="last-name" id="last-name" required
-                                                class="w-full bg-slate-800/50 border border-slate-700 rounded-lg py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all placeholder:text-slate-600" placeholder="Doe">
-                                        </div>
-                                    </div>
-
-                                    <div class="space-y-1.5">
-                                        <label for="email" class="text-xs font-medium text-slate-400 uppercase tracking-wide">Email Address</label>
-                                        <div class="relative">
-                                            <i data-lucide="mail" class="absolute left-3.5 top-3.5 w-5 h-5 text-slate-500"></i>
-                                            <input type="email" name="email" id="email" required 
-                                                class="w-full bg-slate-800/50 border border-slate-700 rounded-lg py-3 pl-11 px-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all placeholder:text-slate-600" placeholder="john@example.com">
+                                        <div class="h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+                                            <div id="progress-bar" class="h-full bg-gradient-to-r from-[#2dc66d] to-[#75b31e] rounded-full w-1/2 transition-all duration-500 ease-out shadow-[0_0_10px_rgba(45,198,109,0.5)]"></div>
                                         </div>
                                     </div>
 
-                                    <div class="space-y-1.5">
-                                        <label for="phone" class="text-xs font-medium text-slate-400 uppercase tracking-wide">Phone Number</label>
-                                        <div class="relative">
-                                            <i data-lucide="phone" class="absolute left-3.5 top-3.5 w-5 h-5 text-slate-500"></i>
-                                            <input type="tel" name="phone" id="phone" required 
-                                                class="w-full bg-slate-800/50 border border-slate-700 rounded-lg py-3 pl-11 px-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all placeholder:text-slate-600" placeholder="(555) 123-4567">
-                                        </div>
-                                    </div>
-
-                                    <div class="pt-2">
-                                        <button type="button" onclick="nextStep()" class="w-full group flex items-center justify-center gap-2 py-4 px-6 rounded-xl font-bold text-white bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 shadow-lg shadow-amber-900/20 transform transition-all hover:scale-[1.02] active:scale-[0.98]">
-                                            Continue to Step 2
-                                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <!-- Step 2: Contract Details -->
-                                <div id="step-2" class="step-content absolute top-0 left-0 w-full h-full opacity-0 pointer-events-none translate-x-10 transition-all duration-300">
-                                    <div class="text-center mb-6">
-                                        <h2 class="text-2xl font-bold text-white">Contract Details</h2>
-                                        <p class="text-slate-400 text-sm">Help us understand your situation.</p>
-                                    </div>
-
-                                    <div class="space-y-4 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
+                                    <form id="wizard-form" class="space-y-6 relative flex-grow min-h-[420px]" action="https://example.com/submit" method="POST">
                                         
-                                        <div>
-                                            <label class="block text-sm font-medium text-slate-300 mb-2">How did you obtain your system? <span class="text-amber-500">*</span></label>
-                                            <select name="how-obtained" required class="block w-full bg-slate-800/50 border border-slate-700 rounded-lg py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500">
-                                                <option value="" disabled selected>Select an option</option>
-                                                <option value="purchase">Cash Purchase</option>
-                                                <option value="loan">Loan / Financing</option>
-                                                <option value="lease">Lease</option>
-                                                <option value="ppa">PPA (Power Purchase Agreement)</option>
-                                                <option value="unsure">I'm Validating</option>
-                                            </select>
-                                        </div>
-
-                                        <div class="p-4 rounded-lg bg-slate-800/30 border border-slate-700/50">
-                                            <label class="block text-sm font-medium text-slate-300 mb-3">Did the salesperson make untrue/incomplete claims? <span class="text-amber-500">*</span></label>
-                                            <div class="flex gap-4">
-                                                <label class="flex-1 cursor-pointer">
-                                                    <input type="radio" name="claims-untrue" value="yes" required class="peer sr-only">
-                                                    <div class="text-center py-2 px-4 rounded-lg border border-slate-600 text-slate-400 peer-checked:bg-amber-500/20 peer-checked:border-amber-500 peer-checked:text-amber-500 transition-all hover:bg-slate-700">Yes</div>
-                                                </label>
-                                                <label class="flex-1 cursor-pointer">
-                                                    <input type="radio" name="claims-untrue" value="no" class="peer sr-only">
-                                                    <div class="text-center py-2 px-4 rounded-lg border border-slate-600 text-slate-400 peer-checked:bg-amber-500/20 peer-checked:border-amber-500 peer-checked:text-amber-500 transition-all hover:bg-slate-700">No</div>
-                                                </label>
+                                        <!-- Step 1: Personal Info -->
+                                        <div id="step-1" class="step-content space-y-5 transition-all duration-300 h-full flex flex-col">
+                                            <div class="text-left mb-2 shrink-0">
+                                                <h3 class="text-xl font-bold text-white">Get Your Free Analysis</h3>
+                                                <p class="text-slate-400 text-sm">Fill in your details to start the review process.</p>
                                             </div>
-                                        </div>
 
-                                        <div class="grid grid-cols-2 gap-4">
-                                            <div>
-                                                <label class="block text-xs font-medium text-slate-400 uppercase tracking-wide mb-1">Amount Financed</label>
-                                                <div class="relative">
-                                                    <span class="absolute left-3 top-3 text-slate-500">$</span>
-                                                    <input type="number" name="amount-financed" class="block w-full bg-slate-800/50 border border-slate-700 rounded-lg py-2.5 pl-7 px-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500" placeholder="0.00">
+                                            <div class="flex-grow space-y-5">
+                                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                    <div class="space-y-1">
+                                                        <label class="text-xs font-semibold text-slate-400 uppercase">First Name</label>
+                                                        <input type="text" name="first-name" required 
+                                                            class="w-full bg-slate-800/40 border border-slate-700/50 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-[#2dc66d] focus:ring-1 focus:ring-[#2dc66d] transition-all placeholder:text-slate-600" placeholder="John">
+                                                    </div>
+                                                    <div class="space-y-1">
+                                                        <label class="text-xs font-semibold text-slate-400 uppercase">Last Name</label>
+                                                        <input type="text" name="last-name" required
+                                                            class="w-full bg-slate-800/40 border border-slate-700/50 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-[#2dc66d] focus:ring-1 focus:ring-[#2dc66d] transition-all placeholder:text-slate-600" placeholder="Doe">
+                                                    </div>
+                                                </div>
+
+                                                <div class="space-y-1">
+                                                    <label class="text-xs font-semibold text-slate-400 uppercase">Email</label>
+                                                    <div class="relative">
+                                                        <i data-lucide="mail" class="absolute left-3.5 top-3.5 w-5 h-5 text-slate-500"></i>
+                                                        <input type="email" name="email" required 
+                                                            class="w-full bg-slate-800/40 border border-slate-700/50 rounded-lg py-3 pl-11 px-4 text-white focus:outline-none focus:border-[#2dc66d] focus:ring-1 focus:ring-[#2dc66d] transition-all placeholder:text-slate-600" placeholder="john@example.com">
+                                                    </div>
+                                                </div>
+
+                                                <div class="space-y-1">
+                                                    <label class="text-xs font-semibold text-slate-400 uppercase">Phone</label>
+                                                    <div class="relative">
+                                                        <i data-lucide="phone" class="absolute left-3.5 top-3.5 w-5 h-5 text-slate-500"></i>
+                                                        <input type="tel" name="phone" required 
+                                                            class="w-full bg-slate-800/40 border border-slate-700/50 rounded-lg py-3 pl-11 px-4 text-white focus:outline-none focus:border-[#2dc66d] focus:ring-1 focus:ring-[#2dc66d] transition-all placeholder:text-slate-600" placeholder="(555) 123-4567">
+                                                    </div>
                                                 </div>
                                             </div>
-                                            <div>
-                                                <label class="block text-xs font-medium text-slate-400 uppercase tracking-wide mb-1">Lender Name</label>
-                                                <input type="text" name="lender" class="block w-full bg-slate-800/50 border border-slate-700 rounded-lg py-2.5 px-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500" placeholder="e.g. Mosaic">
+
+                                            <div class="pt-4 mt-auto shrink-0">
+                                                <button type="button" onclick="nextStep()" class="w-full group flex items-center justify-center gap-2 py-4 px-6 rounded-xl font-bold text-[#0d1404] bg-gradient-to-r from-[#2dc66d] to-[#75b31e] hover:brightness-110 shadow-lg shadow-[#2dc66d]/20 transform transition-all hover:scale-[1.01] active:scale-[0.99]">
+                                                    Continue
+                                                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                                                </button>
                                             </div>
                                         </div>
 
-                                        <div>
-                                            <label class="block text-xs font-medium text-slate-400 uppercase tracking-wide mb-2">Upload Contract (Optional)</label>
-                                            <div class="relative group cursor-pointer border-2 border-dashed border-slate-700 hover:border-amber-500/50 rounded-lg p-6 bg-slate-800/20 hover:bg-slate-800/40 transition-colors text-center">
-                                                <input type="file" name="contract-upload" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
-                                                <i data-lucide="upload-cloud" class="w-8 h-8 text-slate-500 mx-auto mb-2 group-hover:text-amber-500 transition-colors"></i>
-                                                <p class="text-sm text-slate-400 group-hover:text-slate-300">Click to upload or drag & drop</p>
+                                        <!-- Step 2: Contract Details -->
+                                        <div id="step-2" class="step-content absolute top-0 left-0 w-full h-full opacity-0 pointer-events-none translate-x-10 transition-all duration-300 flex flex-col">
+                                            <div class="text-left mb-4 shrink-0">
+                                                <h3 class="text-xl font-bold text-white">Contract Details</h3>
+                                            </div>
+
+                                            <div class="space-y-4 flex-grow overflow-y-auto custom-scrollbar pr-1">
+                                                
+                                                <div>
+                                                    <label class="block text-xs font-semibold text-slate-400 uppercase mb-1.5">Acquisition Method</label>
+                                                    <div class="grid grid-cols-2 gap-3">
+                                                        <label class="cursor-pointer relative group">
+                                                            <input type="radio" name="method" value="loan" class="peer sr-only" checked>
+                                                            <div class="text-center py-3 px-3 rounded-lg border border-slate-700 bg-slate-800/30 text-slate-300 peer-checked:bg-[#2dc66d]/10 peer-checked:border-[#2dc66d] peer-checked:text-[#2dc66d] peer-checked:font-bold transition-all text-sm hover:bg-slate-800 hover:border-slate-600 relative overflow-hidden">
+                                                                Loan
+                                                                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:animate-shimmer"></div>
+                                                            </div>
+                                                        </label>
+                                                        <label class="cursor-pointer relative group">
+                                                            <input type="radio" name="method" value="lease" class="peer sr-only">
+                                                            <div class="text-center py-3 px-3 rounded-lg border border-slate-700 bg-slate-800/30 text-slate-300 peer-checked:bg-[#2dc66d]/10 peer-checked:border-[#2dc66d] peer-checked:text-[#2dc66d] peer-checked:font-bold transition-all text-sm hover:bg-slate-800 hover:border-slate-600 relative overflow-hidden">
+                                                                Lease / PPA
+                                                                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:animate-shimmer"></div>
+                                                            </div>
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div>
+                                                    <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Were you promised untrue savings?</label>
+                                                    <div class="grid grid-cols-2 gap-3">
+                                                        <label class="cursor-pointer relative group">
+                                                            <input type="radio" name="untrue_claims" value="yes" class="peer sr-only">
+                                                            <div class="h-full flex items-center justify-center gap-3 py-3 px-3 rounded-lg border border-slate-700 bg-slate-800/30 text-slate-300 peer-checked:bg-[#2dc66d]/10 peer-checked:border-[#2dc66d] peer-checked:text-[#2dc66d] peer-checked:font-bold transition-all text-sm hover:bg-slate-800 hover:border-slate-600 relative overflow-hidden">
+                                                                <div class="relative flex items-center justify-center w-4 h-4 shrink-0">
+                                                                    <div class="w-full h-full border-2 border-slate-500 rounded-full peer-checked:border-[#2dc66d] peer-checked:bg-[#2dc66d]/20 transition-all"></div>
+                                                                    <div class="absolute w-2 h-2 bg-[#2dc66d] rounded-full scale-0 peer-checked:scale-100 transition-transform shadow-[0_0_8px_rgba(45,198,109,0.5)]"></div>
+                                                                </div>
+                                                                <span class="leading-tight">Yes, I was misled</span>
+                                                                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:animate-shimmer"></div>
+                                                            </div>
+                                                        </label>
+                                                        <label class="cursor-pointer relative group">
+                                                            <input type="radio" name="untrue_claims" value="no" class="peer sr-only">
+                                                            <div class="h-full flex items-center justify-center gap-3 py-3 px-3 rounded-lg border border-slate-700 bg-slate-800/30 text-slate-300 peer-checked:bg-[#2dc66d]/10 peer-checked:border-[#2dc66d] peer-checked:text-[#2dc66d] peer-checked:font-bold transition-all text-sm hover:bg-slate-800 hover:border-slate-600 relative overflow-hidden">
+                                                                <div class="relative flex items-center justify-center w-4 h-4 shrink-0">
+                                                                    <div class="w-full h-full border-2 border-slate-500 rounded-full peer-checked:border-[#2dc66d] peer-checked:bg-[#2dc66d]/20 transition-all"></div>
+                                                                    <div class="absolute w-2 h-2 bg-[#2dc66d] rounded-full scale-0 peer-checked:scale-100 transition-transform shadow-[0_0_8px_rgba(45,198,109,0.5)]"></div>
+                                                                </div>
+                                                                <span>No</span>
+                                                                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:animate-shimmer"></div>
+                                                            </div>
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                                <div>
+                                                    <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Contract Upload (If available)</label>
+                                                    <div class="relative group cursor-pointer border-2 border-dashed border-slate-700/50 hover:border-[#2dc66d] rounded-xl p-4 bg-slate-800/20 hover:bg-slate-800/40 transition-all duration-300 text-center">
+                                                        <input type="file" name="contract" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                                                        <div class="flex flex-col items-center justify-center gap-2 py-2 pointer-events-none">
+                                                            <div class="p-2 rounded-full bg-slate-800/50 group-hover:bg-[#2dc66d]/10 transition-colors">
+                                                                <i data-lucide="upload" class="w-5 h-5 text-slate-400 group-hover:text-[#2dc66d] transition-colors"></i>
+                                                            </div>
+                                                            <span class="text-sm font-medium text-slate-400 group-hover:text-white transition-colors">Click to Upload PDF/Image</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="flex items-start gap-3 mt-4 pt-2 border-t border-white/5">
+                                                    <input id="consent" name="consent" type="checkbox" required class="shrink-0 mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-800/50 text-[#2dc66d] focus:ring-[#2dc66d] focus:ring-offset-0 focus:ring-offset-transparent cursor-pointer accent-[#2dc66d] transition-all">
+                                                    <label for="consent" class="text-xs text-slate-400 leading-relaxed cursor-pointer select-none">
+                                                        I agree to being contacted by SolarusPro regarding this contract review via phone/text/email. Msg rates apply. <a href="#" class="text-[#2dc66d] hover:text-[#75b31e] font-medium hover:underline transition-colors">Privacy Policy</a>.
+                                                    </label>
+                                                </div>
+                                            </div>
+
+                                            <div class="pt-6 flex gap-4 mt-auto shrink-0">
+                                                <button type="button" onclick="prevStep()" class="px-6 py-3.5 rounded-xl font-bold text-slate-300 hover:text-white hover:bg-slate-800/80 transition-all border border-slate-700/50 hover:border-slate-500 shadow-sm active:scale-95">
+                                                    Back
+                                                </button>
+                                                <button type="submit" class="flex-1 py-3.5 px-6 rounded-xl font-bold text-[#0d1404] bg-gradient-to-r from-[#2dc66d] to-[#75b31e] hover:brightness-110 shadow-lg shadow-[#2dc66d]/20 transform transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 group">
+                                                    <span>Submit Request</span>
+                                                    <i data-lucide="check-circle" class="w-4 h-4 ml-1 opacity-80 group-hover:opacity-100 transition-opacity"></i>
+                                                </button>
                                             </div>
                                         </div>
 
-                                        <!-- Consent Text -->
-                                        <div>
-                                            <label for="comments" class="block text-xs font-medium text-slate-400 uppercase tracking-wide mb-1">Additional Comments</label>
-                                            <textarea name="comments" id="comments" rows="2" class="block w-full bg-slate-800/50 border border-slate-700 rounded-lg py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 resize-none" placeholder="Any specific issues..."></textarea>
-                                        </div>
+                                    </form>
 
-                                        <div class="bg-blue-900/10 p-3 rounded-lg border border-blue-500/10 text-[10px] text-slate-400 leading-relaxed">
-                                            <div class="flex items-start gap-2">
-                                                <input id="consent" name="consent" type="checkbox" required class="mt-0.5 h-3.5 w-3.5 bg-slate-900 border-slate-700 rounded text-amber-500 focus:ring-amber-500 cursor-pointer">
-                                                <label for="consent" class="cursor-pointer">
-                                                    I agree that SunExits, LLC may contact me regarding a free review via call/text/email including automated tech. Msg/data rates apply. Reply STOP to opt out. I agree to Terms & Privacy.
-                                                </label>
+                                    <!-- Success Message -->
+                                    <div id="success-screen" class="absolute inset-0 flex flex-col items-center justify-center text-center p-8 opacity-0 pointer-events-none transition-all duration-500 transform scale-95">
+                                        <div class="relative w-20 h-20 mb-6 flex items-center justify-center">
+                                            <div class="absolute inset-0 bg-[#2dc66d]/20 rounded-full animate-ping"></div>
+                                            <div class="absolute inset-0 bg-[#2dc66d]/10 rounded-full shadow-[0_0_20px_rgba(45,198,109,0.3)]"></div>
+                                            <div class="relative w-full h-full bg-gradient-to-br from-[#2dc66d] to-[#75b31e] rounded-full flex items-center justify-center shadow-xl">
+                                                <i data-lucide="check" class="w-10 h-10 text-[#0d1404] stroke-[3]"></i>
+                                            </div>
+                                        </div>
+                                        <h3 class="text-3xl font-bold text-white mb-2 tracking-tight">Request Received!</h3>
+                                        <p class="text-slate-400 text-sm leading-relaxed max-w-[280px]">
+                                            Thank you for taking the first step towards freedom. Our legal team will review your contract and contact you shortly.
+                                        </p>
+                                        <div class="mt-8 p-4 rounded-xl bg-[#2dc66d]/5 border border-[#2dc66d]/20 w-full max-w-xs">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-[#2dc66d]/20 flex items-center justify-center text-[#2dc66d] shrink-0">
+                                                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                                                </div>
+                                                <div class="text-left">
+                                                    <p class="text-[10px] uppercase text-slate-500 font-bold tracking-wider">Expect a call from</p>
+                                                    <p class="text-sm font-bold text-white">(717) 494-4192</p>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div class="pt-4 flex gap-3">
-                                        <button type="button" onclick="prevStep()" class="flex-1 py-3 px-4 rounded-xl font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 hover:text-white transition-colors">
-                                            Back
-                                        </button>
-                                        <button type="submit" class="flex-[2] flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-white bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 shadow-lg shadow-amber-900/20 transform transition-all hover:scale-[1.02]">
-                                            Submit for Review
-                                        </button>
-                                    </div>
-                                </div>
-
-                            </form>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
+
+        <!-- Features / About Section -->
+        <section id="about" class="py-20 relative bg-[#0d1404]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-[#2dc66d] font-bold tracking-widest text-xs uppercase">Your Path to Freedom</span>
+                    <h2 class="mt-3 text-3xl font-bold text-white sm:text-4xl">Trapped in a Bad Deal?</h2>
+                    <p class="mt-4 text-slate-400 max-w-2xl mx-auto">
+                        We specialize in identifying consumer rights violations in solar contracts. Our team fights to get you out of unfair agreements.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="glass-card rounded-2xl p-8 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <i data-lucide="search" class="w-24 h-24 text-[#2dc66d]"></i>
+                        </div>
+                        <div class="w-12 h-12 rounded-lg bg-[#2dc66d]/10 flex items-center justify-center text-[#2dc66d] mb-6">
+                            <i data-lucide="file-warning" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Predatory Tactics Analysis</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            We investigate if you were promised untrue savings, tax credits you didn't qualify for, or were told you'd have a $0 bill when that wasn't the case.
+                        </p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="glass-card rounded-2xl p-8 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <i data-lucide="file-check" class="w-24 h-24 text-[#75b31e]"></i>
+                        </div>
+                        <div class="w-12 h-12 rounded-lg bg-[#75b31e]/10 flex items-center justify-center text-[#75b31e] mb-6">
+                            <i data-lucide="scale" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Contract Audits</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Our experts review every line of your loan or lease agreement to find clauses that may allow for cancellation, renegotiation, or legal recourse.
+                        </p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="glass-card rounded-2xl p-8 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <i data-lucide="shield-check" class="w-24 h-24 text-[#2dc66d]"></i>
+                        </div>
+                        <div class="w-12 h-12 rounded-lg bg-[#2dc66d]/10 flex items-center justify-center text-[#2dc66d] mb-6">
+                            <i data-lucide="log-out" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Safe Exit Strategies</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Our goal is to help you legally exit or restructure your solar agreement to stop the financial bleeding and protect your home's value.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Banner Section -->
+        <section class="relative py-24 overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?q=80&w=3432&auto=format&fit=crop" class="w-full h-full object-cover opacity-20 filter grayscale">
+                <div class="absolute inset-0 bg-[#0d1404]/80"></div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 relative z-10 text-center">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Real Results for <span class="text-[#2dc66d]">Homeowners</span></h2>
+                <div class="flex flex-wrap justify-center gap-8 mt-12">
+                     <div class="text-center">
+                        <span class="block text-4xl font-bold text-white">$2M<span class="text-[#2dc66d]">+</span></span>
+                        <span class="text-sm text-slate-400 uppercase tracking-widest mt-2 block">Debt Eliminated</span>
+                    </div>
+                    <div class="h-12 w-px bg-white/10 hidden md:block"></div>
+                    <div class="text-center">
+                        <span class="block text-4xl font-bold text-white">1,500<span class="text-[#75b31e]">+</span></span>
+                        <span class="text-sm text-slate-400 uppercase tracking-widest mt-2 block">Contracts Voided</span>
+                    </div>
+                    <div class="h-12 w-px bg-white/10 hidden md:block"></div>
+                     <div class="text-center">
+                        <span class="block text-4xl font-bold text-white">100<span class="text-[#2dc66d]">%</span></span>
+                        <span class="text-sm text-slate-400 uppercase tracking-widest mt-2 block">Success Rate</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <!-- How It Works Section -->
-    <section id="how-it-works" class="py-20 bg-slate-900 border-t border-white/5 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-amber-500 font-semibold tracking-wide uppercase text-sm mb-2">Process</h2>
-                <h2 class="text-3xl font-bold text-white sm:text-4xl">A Clear Path to Resolution</h2>
-                <p class="mt-4 text-slate-400">We make it simple to understand your standing and options.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Step 1 -->
-                <div class="p-8 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800 hover:border-amber-500/30 transition-all duration-300 group">
-                    <div class="w-14 h-14 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-amber-500 mb-6 text-xl font-bold group-hover:scale-110 transition-transform shadow-lg shadow-amber-900/10">1</div>
-                    <h3 class="text-xl font-semibold text-white mb-3">Submit Your Info</h3>
-                    <p class="text-slate-400 leading-relaxed">Fill out the secure form and upload your contract details. The more we know, the better we can help.</p>
-                </div>
-                <!-- Step 2 -->
-                <div class="p-8 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800 hover:border-amber-500/30 transition-all duration-300 group">
-                    <div class="w-14 h-14 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-amber-500 mb-6 text-xl font-bold group-hover:scale-110 transition-transform shadow-lg shadow-amber-900/10">2</div>
-                    <h3 class="text-xl font-semibold text-white mb-3">Free Analysis</h3>
-                    <p class="text-slate-400 leading-relaxed">Our experts review the terms, financing, and delivery of your system to identify actionable issues.</p>
-                </div>
-                <!-- Step 3 -->
-                <div class="p-8 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800 hover:border-amber-500/30 transition-all duration-300 group">
-                    <div class="w-14 h-14 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-amber-500 mb-6 text-xl font-bold group-hover:scale-110 transition-transform shadow-lg shadow-amber-900/10">3</div>
-                    <h3 class="text-xl font-semibold text-white mb-3">Explore Options</h3>
-                    <p class="text-slate-400 leading-relaxed">If you qualify, we outline a strategy to negotiate a release, modification, or settlement.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Guarantee Section -->
-    <section id="guarantee" class="py-20 relative overflow-hidden">
-        <div class="absolute inset-0 bg-blue-900/10"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-            <div class="glass-panel rounded-3xl p-8 md:p-12 lg:p-16 text-center border border-amber-500/20 relative overflow-hidden">
-                <!-- Decorative glow -->
-                <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 blur-[80px] rounded-full"></div>
-                
-                <div class="relative z-10 max-w-3xl mx-auto">
-                    <div class="w-16 h-16 mx-auto bg-amber-500 rounded-full flex items-center justify-center text-slate-900 mb-6 shadow-xl shadow-amber-500/30 animate-pulse">
-                        <i data-lucide="award" class="w-8 h-8"></i>
-                    </div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Our 100% Performance Guarantee</h2>
-                    <p class="text-lg text-slate-300 mb-8 leading-relaxed">
-                        If we accept your case, we are confident in a resolution. If we cannot achieve a mutual release, settlement, or favorable modification within the agreed timeframe, you receive a full refund of our program fees.
-                    </p>
-                    <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-slate-900 bg-amber-500 rounded-xl hover:bg-amber-400 transition-all shadow-lg shadow-amber-500/25 hover:scale-105">
-                        Start Your Free Review
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Footer -->
-    <footer class="bg-slate-950 border-t border-white/10 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded bg-amber-500 flex items-center justify-center text-slate-900">
-                    <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+    <footer class="bg-[#050801] border-t border-[#2dc66d]/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded bg-[#2dc66d] flex items-center justify-center text-[#0d1404]">
+                            <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">Solarus<span class="text-[#2dc66d]">Pro</span></span>
+                    </div>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        Helping homeowners exit unfair solar contracts and eliminate predatory clean energy debt. We are your advocates for consumer rights.
+                    </p>
                 </div>
-                <span class="text-lg font-bold text-white">Solarus<span class="text-amber-500">Pro</span></span>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Services</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-[#2dc66d]">Contract Review</a></li>
+                        <li><a href="#" class="hover:text-[#2dc66d]">Loan Auditing</a></li>
+                        <li><a href="#" class="hover:text-[#2dc66d]">Cancellation Assist</a></li>
+                        <li><a href="#" class="hover:text-[#2dc66d]">Legal Resources</a></li>
+                    </ul>
+                </div>
+
+                 <div>
+                    <h4 class="text-white font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-[#2dc66d]">About Us</a></li>
+                        <li><a href="#" class="hover:text-[#2dc66d]">Our Projects</a></li>
+                        <li><a href="#" class="hover:text-[#2dc66d]">Blog</a></li>
+                        <li><a href="#" class="hover:text-[#2dc66d]">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Contact</h4>
+                    <p class="text-slate-500 text-sm mb-2">Have specific questions?</p>
+                    <a href="mailto:info@solaruspro.com" class="text-[#2dc66d] font-bold hover:underline">info@solaruspro.com</a>
+                </div>
             </div>
-            <p class="text-slate-500 text-sm">
-                &copy; 2024 SolarusPro. All rights reserved.
-            </p>
+            
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-600 text-xs">
+                    &copy; 2026 SolarusPro. All rights reserved.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-slate-600 hover:text-white"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                    <a href="#" class="text-slate-600 hover:text-white"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                    <a href="#" class="text-slate-600 hover:text-white"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                </div>
+            </div>
         </div>
     </footer>
 
     <!-- Logic Script -->
     <script>
-        // Initialize Lucide Icons
         lucide.createIcons();
 
-        // Multi-step Form Logic
+        const form = document.getElementById('wizard-form'); // Added form ref
         const step1 = document.getElementById('step-1');
         const step2 = document.getElementById('step-2');
+        const successScreen = document.getElementById('success-screen'); // Added success ref
         const progressBar = document.getElementById('progress-bar');
         const stepLabel1 = document.getElementById('step-label-1');
         const stepLabel2 = document.getElementById('step-label-2');
 
         function nextStep() {
-            // Simple validation for Step 1
-            const requiredFields = step1.querySelectorAll('[required]');
-            let valid = true;
-            requiredFields.forEach(field => {
-                if (!field.value) {
-                    field.classList.add('border-red-500', 'ring-1', 'ring-red-500');
-                    valid = false;
+            // Validation
+            const inputs = step1.querySelectorAll('input[required]');
+            let isValid = true;
+            inputs.forEach(input => {
+                if (!input.value) {
+                    isValid = false;
+                    input.classList.add('border-red-500', 'ring-1', 'ring-red-500');
                 } else {
-                    field.classList.remove('border-red-500', 'ring-1', 'ring-red-500');
+                    input.classList.remove('border-red-500', 'ring-1', 'ring-red-500');
                 }
             });
 
-            if (!valid) return;
+            if (!isValid) return;
 
-            // Transition
+            // Hide step 1
             step1.style.opacity = '0';
             step1.style.transform = 'translateX(-20px)';
             step1.style.pointerEvents = 'none';
-            step1.style.position = 'absolute'; // Remove from flow
+            step1.style.position = 'absolute';
 
+            // Show step 2
             setTimeout(() => {
-                step2.style.position = 'relative'; // Add back to flow
+                step2.style.position = 'relative'; // Changed to relative so it takes space
+                step2.style.display = 'flex'; // Ensure flex layout
                 step2.style.opacity = '1';
                 step2.style.transform = 'translateX(0)';
                 step2.style.pointerEvents = 'auto';
             }, 300);
 
-            // Update Progress
             progressBar.classList.remove('w-1/2');
             progressBar.classList.add('w-full');
-            
-            // Update Labels
-            stepLabel1.classList.remove('text-amber-500');
-            stepLabel2.classList.add('text-amber-500');
+            stepLabel1.classList.remove('text-[#2dc66d]');
+            stepLabel2.classList.add('text-[#2dc66d]');
         }
 
         function prevStep() {
-            // Transition
+            // Hide step 2
             step2.style.opacity = '0';
             step2.style.transform = 'translateX(20px)';
             step2.style.pointerEvents = 'none';
             step2.style.position = 'absolute';
 
+            // Show step 1
             setTimeout(() => {
-                step1.style.position = 'relative';
+                step1.style.position = 'relative'; // Changed to relative
+                step1.style.display = 'flex'; // Ensure flex layout
                 step1.style.opacity = '1';
                 step1.style.transform = 'translateX(0)';
                 step1.style.pointerEvents = 'auto';
             }, 300);
 
-            // Update Progress
             progressBar.classList.remove('w-full');
             progressBar.classList.add('w-1/2');
-
-            // Update Labels
-            stepLabel1.classList.add('text-amber-500');
-            stepLabel2.classList.remove('text-amber-500');
+            stepLabel1.classList.add('text-[#2dc66d]');
+            stepLabel2.classList.remove('text-[#2dc66d]');
         }
 
-        // Input reset on focus
+        // Handle Form Submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Gather form data
+            const formData = new FormData(form);
+            const formObject = {};
+            formData.forEach((value, key) => {
+                formObject[key] = value;
+            });
+
+            // Log strictly to console as requested
+            console.log('Form Submission Data:', formObject);
+
+            // Animate to success
+            step2.style.opacity = '0';
+            step2.style.transform = 'translateX(-20px)';
+            step2.style.pointerEvents = 'none';
+            
+            // Hide progress bar container smoothly
+            const progressContainer = document.querySelector('.mb-8');
+            if(progressContainer) {
+                progressContainer.style.opacity = '0';
+                progressContainer.style.height = '0';
+                progressContainer.style.marginBottom = '0';
+                progressContainer.style.overflow = 'hidden';
+                progressContainer.style.transition = 'all 0.5s ease';
+            }
+
+            setTimeout(() => {
+                step2.style.display = 'none'; // Remove entirely from flow
+                
+                successScreen.style.pointerEvents = 'auto';
+                successScreen.style.opacity = '1';
+                successScreen.style.transform = 'scale(100%)';
+            }, 300);
+        });
+
+        // Clear error state on input
         document.querySelectorAll('input').forEach(input => {
             input.addEventListener('input', () => {
                 input.classList.remove('border-red-500', 'ring-1', 'ring-red-500');
